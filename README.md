@@ -129,6 +129,6 @@ This exercise demonstrates how React Developer Tools can be used effectively to 
 
 ## 👨‍💻 Author
 
-Your Name Here
+Junaid Omotade
 
 ---
