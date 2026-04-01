@@ -1,70 +1,134 @@
-# Getting Started with Create React App
+# 🐞 React Debugging Practice App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 📌 Overview
 
-## Available Scripts
+This project is a sample React application designed to practice debugging using React Developer Tools. The app contains intentional bugs related to props, state management, and list rendering.
 
-In the project directory, you can run:
+The goal of this exercise is to identify, analyze, and fix these issues while documenting the debugging process.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## ⚙️ Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* Multiple React components
+* State management using hooks
+* Props passing between components
+* Intentional bugs for debugging practice
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🛠️ Tools Used
 
-### `npm run build`
+* React (Create React App)
+* React Developer Tools (Browser Extension)
+* VS Code
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🚀 Getting Started
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 1. Install Dependencies
 
-### `npm run eject`
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 2. Run the Application
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 3. Open in Browser
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Navigate to:
 
-## Learn More
+```
+http://localhost:3000
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔍 Debugging Process
 
-### Code Splitting
+### Step 1: Inspect Components
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+* Open React Developer Tools
+* Navigate to the **Components** tab
+* Explore the component tree (`App`, `UserList`, `UserCard`, `Counter`)
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Step 2: Identify Issues
 
-### Making a Progressive Web App
+#### ❌ Issue 1: Missing `key` Prop
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+* **Location:** `UserList.js`
+* **Problem:** React warning about missing keys in list rendering
+* **Fix:** Added a unique `key` prop to each `UserCard`
 
-### Advanced Configuration
+```jsx
+<UserCard key={user.id} user={user} />
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+#### ❌ Issue 2: Incorrect Props Usage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+* **Location:** `UserCard.js`
+* **Problem:** Component received `userData` but tried to access `user`
+* **Fix:** Updated prop usage to match the passed data
 
-### `npm run build` fails to minify
+```jsx
+<p>Name: {props.userData.name}</p>
+<p>Age: {props.userData.age}</p>
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+#### ❌ Issue 3: State Update Bug
+
+* **Location:** `Counter.js`
+* **Problem:** Counter only incremented by 1 instead of 2
+* **Cause:** Stale state updates
+* **Fix:** Used functional state updates
+
+```jsx
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+```
+
+---
+
+## ✅ Verification
+
+After applying fixes:
+
+* Application renders correctly
+* No console warnings or errors
+* Props and state display correctly in React DevTools
+* Counter updates as expected
+
+---
+
+## 📚 Key Learnings
+
+* How to inspect props and state using React DevTools
+* Importance of unique keys in lists
+* Correct handling of props between components
+* Avoiding stale state issues with functional updates
+* Efficient debugging workflow in React
+
+---
+
+## 🎯 Conclusion
+
+This exercise demonstrates how React Developer Tools can be used effectively to diagnose and fix common issues in React applications. Debugging becomes easier when you systematically inspect components, verify data flow, and apply targeted fixes.
+
+---
+
+## 👨‍💻 Author
+
+Your Name Here
+
+---
